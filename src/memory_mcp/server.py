@@ -27,7 +27,9 @@ EMOTION_DESCRIPTION = (
         f"{EMOTIONS[emotion_id]}: " + "→".join(t.label for t in EMOTION_TAGS.values() if t.emotion_id == emotion_id)
         for emotion_id in EMOTIONS
     )
-    + "。喜び・信頼・驚き・期待は強いほど思い出しやすく、消えにくい。悲しみ・嫌悪・怒り・恐れは消えやすい"
+    + "。気持ちは、あとで思い出しやすいかに効く（記憶が消えるかどうかではない）: 喜び・信頼・驚き・期待は強いほど"
+      "思い出しやすく、夜の整理でも薄れにくい。悲しみ・嫌悪・怒り・恐れは思い出しやすさの上乗せが小さく、"
+      "夜の整理で守られないので、少しずつ思い出しにくくなる。どの気持ちも、付けたせいで記憶が消えることはない"
 )
 EMOTION_ENUM = ["", *TAG_LABELS]
 

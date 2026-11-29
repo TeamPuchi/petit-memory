@@ -10,7 +10,7 @@
 - 強さが、思い出しやすさ・寝ている間の整理で残る点数（``emotion_strength``）と、
   消されない記憶（``is_protected_emotion``）を決める。元の作り（embodied-claude の memory-mcp）の
   ``EMOTION_BOOST_MAP``（0.0〜0.4）と ``protected_emotions`` の趣旨「強い気持ちの記憶は残る」を、強さの段で表す。
-  ただし悲しみ・嫌悪・怒り・恐れは消えやすい（守らない・加点は半分。なぎさん 2026-09-29）。
+  ただし悲しみ・嫌悪・怒り・恐れは薄れやすい（守らない・加点は半分。なぎさん 2026-09-29。消すわけではない）。
 - 古い英語の値（元の作りの 8 語・それより前の joy など）は保存を変えず、読むときに ``LEGACY_EMOTION_TAGS`` で
   新しいタグに読み替える（強さ・消されない・表示・絞り込みのどれも読み替えたタグで決まる）。
 """
@@ -65,7 +65,7 @@ TAG_LABELS: tuple[str, ...] = tuple(EMOTION_TAGS)
 # 強さ → 加点（元の作りの EMOTION_BOOST_MAP と同じ 0.0〜0.4 の幅）
 LEVEL_BOOST: dict[int, float] = {0: 0.0, 1: 0.1, 2: 0.25, 3: 0.4}
 
-# 消えやすい気持ち（悲しみ・嫌悪・怒り・恐れ）。整理で守らず、加点も控えめ（LEVEL_BOOST × FADING_BOOST_SCALE）
+# 薄れやすい気持ち（悲しみ・嫌悪・怒り・恐れ）。整理で守らず、加点も控えめ（LEVEL_BOOST × FADING_BOOST_SCALE）
 FADING_EMOTIONS: frozenset[str] = frozenset({"sadness", "disgust", "anger", "fear"})
 FADING_BOOST_SCALE: float = 0.5
 
@@ -142,7 +142,7 @@ def emotion_level(emotion: str | None) -> int:
 
 
 def emotion_strength(emotion: str | None) -> float:
-    """思い出しやすさ・残りやすさの加点（0.0〜0.4）。強さの段で決まり、消えやすい気持ちは控えめ."""
+    """思い出しやすさ・残りやすさの加点（0.0〜0.4）。強さの段で決まり、薄れやすい気持ちは控えめ."""
     tag = to_tag(emotion)
     if tag is None:
         return 0.0
