@@ -65,7 +65,7 @@ class SleepConfig:
     protected_importance: int = 4  # この値以上は絶対保護
     # 守る気持ち（emotion.py の感情 ID）で、この強さ（1〜3）以上の記憶は消されない。
     # 元の作りの protected_emotions（happy・moved・excited・surprised）の趣旨を強さの段で表したもの。
-    # 悲しみ・嫌悪・怒り・恐れは守らない（消えやすい）
+    # 悲しみ・嫌悪・怒り・恐れは守らない（薄れやすい。消すわけではない）
     protected_emotion_level: int = 2
     protected_emotions: tuple[str, ...] = ("joy", "trust", "surprise", "anticipation")
 
